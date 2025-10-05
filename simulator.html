@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator - Interactive Demo</title>
+    <link rel="stylesheet" href="css/simulator.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <h2>CPU Scheduler</h2>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#simulation" class="nav-link">Simulation</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Simulator -->
+    <main class="simulator-container">
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="panel-card">
+                <h3 class="panel-title">📊 Algorithm Selection</h3>
+                <div class="algorithm-selector">
+                    <select id="algorithm-select" class="modern-select">
+                        <option value="fcfs">First Come First Serve (FCFS)</option>
+                        <option value="sjf">Shortest Job First (SJF)</option>
+                        <option value="srtf">Shortest Remaining Time First (SRTF)</option>
+                        <option value="rr">Round Robin (RR)</option>
+                        <option value="priority">Priority Scheduling</option>
+                    </select>
+                </div>
+                
+                <div class="parameter-controls">
+                    <div class="parameter-group">
+                        <label for="time-quantum">⏰ Time Quantum (for RR):</label>
+                        <input type="number" id="time-quantum" class="modern-input" value="2" min="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3 class="panel-title">➕ Process Management</h3>
+                <!-- FIXED: Added form element with proper ID -->
+                <form id="process-form" class="process-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="process-id">Process ID:</label>
+                            <input type="text" id="process-id" class="modern-input" placeholder="P1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="arrival-time">Arrival Time:</label>
+                            <input type="number" id="arrival-time" class="modern-input" value="0" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="burst-time">Burst Time:</label>
+                            <input type="number" id="burst-time" class="modern-input" value="3" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="priority">Priority (1=Highest):</label>
+                            <input type="number" id="priority" class="modern-input" value="1" min="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" id="add-process" class="btn btn-primary btn-full">Add Process</button>
+                </form>
+            </div>
+
+            <div class="panel-card">
+                <h3 class="panel-title">🎮 Simulation Controls</h3>
+                <div class="control-buttons">
+                    <button id="start-simulation" class="btn btn-success">🚀 Start Simulation</button>
+                    <button id="reset-simulation" class="btn btn-secondary">🔄 Reset All</button>
+                    <button id="clear-processes" class="btn btn-warning">🗑️ Clear Processes</button>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="quick-actions" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                    <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--text-secondary);">Quick Actions:</h4>
+                    <button id="add-sample" class="btn btn-secondary btn-full" style="font-size: 0.8rem; padding: 8px;">Add Sample Processes</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Area -->
+        <section class="visualization-area">
+            <!-- CPU Display -->
+            <div class="visualization-card">
+                <h3 class="card-title">⚡ CPU Execution</h3>
+                <div class="cpu-display">
+                    <div class="cpu-core">
+                        <div class="cpu-icon">💻</div>
+                        <div class="current-process" id="current-process">
+                            <span class="idle-text">Waiting for Processes...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="cpu-stats" style="margin-top: 1rem; text-align: center; font-size: 0.9rem; color: var(--text-secondary);">
+                    <div>Processes: <span id="process-count">0</span></div>
+                    <div>Status: <span id="simulation-status">Ready</span></div>
+                </div>
+            </div>
+
+            <!-- Ready Queue -->
+            <div class="visualization-card">
+                <h3 class="card-title">📋 Ready Queue</h3>
+                <div class="queue-display" id="queue-display">
+                    <div class="empty-queue">
+                        <span>No processes in queue</span>
+                    </div>
+                </div>
+                <div class="queue-info" style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+                    <div>Processes waiting: <span id="queue-count">0</span></div>
+                </div>
+            </div>
+
+            <!-- Gantt Chart -->
+            <div class="visualization-card gantt-container">
+                <h3 class="card-title">📈 Gantt Chart</h3>
+                <div class="gantt-display" id="gantt-display">
+                    <div class="empty-gantt">
+                        <span>Simulation not started</span>
+                    </div>
+                </div>
+                <div class="gantt-info" style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-muted);">
+                    <div>Total Time: <span id="total-time">0</span> units</div>
+                    <div>Segments: <span id="segment-count">0</span></div>
+                </div>
+            </div>
+
+            <!-- Process Table -->
+            <div class="visualization-card table-container">
+                <h3 class="card-title">📊 Process Details</h3>
+                <div class="table-wrapper">
+                    <table id="process-table" class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Waiting Time</th>
+                                <th>Turnaround Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="process-table-body">
+                            <tr class="no-processes">
+                                <td colspan="8">No processes added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="visualization-card stats-container">
+                <h3 class="card-title">📐 Performance Metrics</h3>
+                <div class="stats-grid" id="stats-display">
+                    <div class="stat-card">
+                        <div class="stat-value" id="avg-waiting">0</div>
+                        <div class="stat-label">Avg Waiting Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avg-turnaround">0</div>
+                        <div class="stat-label">Avg Turnaround Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="throughput">0</div>
+                        <div class="stat-label">Throughput</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-processes">0</div>
+                        <div class="stat-label">Total Processes</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithm Explanation -->
+            <div class="visualization-card explanation-container">
+                <h3 class="card-title">📖 Algorithm Explanation</h3>
+                <div class="explanation-content" id="algorithm-explanation">
+                    <p>Select an algorithm to see detailed explanation and characteristics.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Container -->
+    <div id="notification-container" style="position: fixed; top: 100px; right: 20px; z-index: 10000;"></div>
+
+    <!-- Keyboard Shortcuts Help -->
+    <div class="keyboard-shortcuts" style="position: fixed; bottom: 20px; right: 20px; background: var(--bg-card); 
+               padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+               font-size: 12px; color: var(--text-secondary); z-index: 1000; max-width: 200px;
+               backdrop-filter: blur(10px);">
+        <strong>🎯 Keyboard Shortcuts:</strong><br>
+        • Enter: Add Process<br>
+        • Ctrl+Enter: Start Simulation<br>
+        • Ctrl+R: Reset Simulation<br>
+        • Ctrl+Space: Add Sample
+    </div>
+
+    <script src="js/scheduling-algorithms.js"></script>
+    <script src="js/visualization.js"></script>
+    <script src="js/simulator.js"></script>
+
+    <style>
+        /* Additional styles for the new elements */
+        .quick-actions {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .cpu-stats, .queue-info, .gantt-info {
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Process table action buttons */
+        .process-action {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        
+        .process-action:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .keyboard-shortcuts {
+                display: none;
+            }
+        }
+    </style>
+</body>
+</html>

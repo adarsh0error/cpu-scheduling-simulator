@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Simulator - Learn OS Concepts</title>
+    <link rel="stylesheet" href="css/landing.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>CPU Scheduler</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#features" class="nav-link">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#algorithms" class="nav-link">Algorithms</a>
+                </li>
+                <li class="nav-item">
+                    <a href="simulator.html" class="nav-link cta-button">Start Simulation</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Master CPU Scheduling Algorithms</h1>
+                <p class="hero-description">
+                    An interactive, game-like simulator to understand how operating systems manage processes efficiently. 
+                    Visualize, experiment, and learn with real-time simulations.
+                </p>
+                <div class="hero-buttons">
+                    <a href="simulator.html" class="btn btn-primary">Start Learning</a>
+                    <a href="#features" class="btn btn-secondary">Explore Features</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-cards">
+                    <div class="card cpu-card">
+                        <div class="card-icon">⚡</div>
+                        <h4>Real-time Simulation</h4>
+                    </div>
+                    <div class="card process-card">
+                        <div class="card-icon">🔢</div>
+                        <h4>Interactive Processes</h4>
+                    </div>
+                    <div class="card chart-card">
+                        <div class="card-icon">📊</div>
+                        <h4>Live Gantt Charts</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Simulator?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎮</div>
+                    <h3>Game-like Experience</h3>
+                    <p>Learn complex concepts through interactive, engaging simulations that feel like playing a game.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Fully Responsive</h3>
+                    <p>Access the simulator on any device - desktop, tablet, or mobile with perfect responsiveness.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Real-time Visualization</h3>
+                    <p>Watch processes execute in real-time with live Gantt charts and performance metrics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Comprehensive Algorithms</h3>
+                    <p>Cover all major CPU scheduling algorithms with detailed explanations and comparisons.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Algorithms Section -->
+    <section id="algorithms" class="algorithms">
+        <div class="container">
+            <h2 class="section-title">Scheduling Algorithms</h2>
+            <div class="algorithms-grid">
+                <div class="algorithm-card" data-algorithm="fcfs">
+                    <h3>FCFS</h3>
+                    <p class="algorithm-fullname">First Come First Serve</p>
+                    <p class="algorithm-desc">Processes are executed in the order they arrive in the ready queue.</p>
+                    <ul class="algorithm-features">
+                        <li>Non-preemptive</li>
+                        <li>Simple implementation</li>
+                        <li>Convoy effect possible</li>
+                    </ul>
+                </div>
+                <div class="algorithm-card" data-algorithm="sjf">
+                    <h3>SJF</h3>
+                    <p class="algorithm-fullname">Shortest Job First</p>
+                    <p class="algorithm-desc">Process with smallest burst time gets executed first.</p>
+                    <ul class="algorithm-features">
+                        <li>Optimal waiting time</li>
+                        <li>Can be preemptive</li>
+                        <li>Starvation possible</li>
+                    </ul>
+                </div>
+                <div class="algorithm-card" data-algorithm="srtf">
+                    <h3>SRTF</h3>
+                    <p class="algorithm-fullname">Shortest Remaining Time First</p>
+                    <p class="algorithm-desc">Preemptive version of SJF based on remaining time.</p>
+                    <ul class="algorithm-features">
+                        <li>Preemptive</li>
+                        <li>Better response time</li>
+                        <li>More overhead</li>
+                    </ul>
+                </div>
+                <div class="algorithm-card" data-algorithm="rr">
+                    <h3>Round Robin</h3>
+                    <p class="algorithm-fullname">Time-sharing System</p>
+                    <p class="algorithm-desc">Each process gets a fixed time quantum in cyclic order.</p>
+                    <ul class="algorithm-features">
+                        <li>Preemptive</li>
+                        <li>Fair allocation</li>
+                        <li>Good for time-sharing</li>
+                    </ul>
+                </div>
+                <div class="algorithm-card" data-algorithm="priority">
+                    <h3>Priority</h3>
+                    <p class="algorithm-fullname">Priority Scheduling</p>
+                    <p class="algorithm-desc">Process with highest priority (lowest number) executes first.</p>
+                    <ul class="algorithm-features">
+                        <li>Priority-based</li>
+                        <li>Can be preemptive</li>
+                        <li>Aging possible</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Dive into CPU Scheduling?</h2>
+                <p>Start exploring how operating systems manage processes with our interactive simulator.</p>
+                <a href="simulator.html" class="btn btn-primary btn-large">Launch Simulator</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CPU Scheduling Simulator. Educational project for Operating Systems.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
